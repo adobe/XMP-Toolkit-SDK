@@ -17,7 +17,7 @@
 #ifndef _H_SuppressSAL
 #define _H_SuppressSAL
 
-#if !defined(_WIN32) && !defined(_WIN64) /* The following definition is applicable only for non-windows platform */
+#if (!defined(_WIN32) && !defined(_WIN64)) || !defined(_MSC_VER) /* Suppress MSVC SAL annotations on non-MSVC compilers */
 
 #define _In_
 #define _In_opt_
