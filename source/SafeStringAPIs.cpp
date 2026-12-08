@@ -589,7 +589,7 @@ CONDITIONAL_STATIC SafeInt32 _ultow_safe(unsigned long val, wchar_t *str, size_t
 
 CONDITIONAL_STATIC char * gets_safe(char* buffer, size_t size)
 {
-#if (defined(_WIN32) || defined(_WIN64)) && defined __STDC_WANT_SECURE_LIB__
+#if (defined(_WIN32) || defined(_WIN64)) && defined __STDC_WANT_SECURE_LIB__ && (!defined(__MINGW32__) || defined(_UCRT))
 	return gets_s(buffer, size);
 #else
 	if(buffer && size > 0)
